@@ -1,57 +1,66 @@
-# Manual Regression Test Checklist
+# 手動テストのチェックリスト
 
-## LINE member flows
-- [ ] Initial registration guidance is returned
-- [ ] Member registration completes
-- [ ] My Page shows member information
-- [ ] Payment status can be viewed
-- [ ] Expense application flow completes
-- [ ] Anonymous suggestion can be submitted
-- [ ] Activity / event information can be viewed
+機能を変更したあと、今まで使えていた操作が引き続きできるかを確認するための一覧です。
 
-## Admin authentication
-- [ ] Non-admin users cannot access management functions
-- [ ] Admin can generate a signed login URL
-- [ ] Expired login token is rejected
-- [ ] Valid login creates a session
-- [ ] Protected routes reject unauthenticated access
+## 会員のLINE操作
 
-## Member management
-- [ ] Member list opens
-- [ ] Search works
-- [ ] Filters work
-- [ ] Member detail opens
+- [ ] 初回登録の案内が届く
+- [ ] 会員登録を完了できる
+- [ ] マイページに会員情報が表示される
+- [ ] 支払い状況を確認できる
+- [ ] 経費申請を提出できる
+- [ ] 匿名で意見を送れる
+- [ ] 活動予定やイベント情報を見られる
 
-## Collections / payments
-- [ ] Collection can be created
-- [ ] Payment status can be updated
-- [ ] Paid amount is reflected in totals
-- [ ] Overdue / upcoming counts are correct
+## 幹部のログイン
 
-## Expenses
-- [ ] Pending expenses are listed
-- [ ] Expense can be approved
-- [ ] Expense can be rejected
-- [ ] Approved expense is reflected in accounting totals
+- [ ] 幹部に署名付きのログイン用URLを発行できる
+- [ ] 期限切れのログインリンクでは入れない
+- [ ] 正常にログインするとログイン状態が保持される
+- [ ] ログインしていない状態では管理画面を開けない
+- [ ] 幹部権限のない会員は管理機能を使えない
 
-## Accounting
-- [ ] Expected amount is correct
-- [ ] Collected amount is correct
-- [ ] Uncollected amount is correct
-- [ ] Approved expenses are included
-- [ ] Current balance is correct
+## 会員管理
 
-## Before deployment
-- [ ] Confirm database backup
-- [ ] Review changed files
-- [ ] Run relevant regression checks
-- [ ] Confirm environment variables
-- [ ] Confirm main LINE and admin flows after deployment
+- [ ] 会員一覧を開ける
+- [ ] 会員を検索できる
+- [ ] 条件で絞り込める
+- [ ] 会員の詳細を開ける
 
+## 会費などの徴収
 
-## Security
-- [ ] Missing / invalid LINE signature is rejected
-- [ ] Expired or invalid admin token is rejected
-- [ ] Non-admin users cannot create an admin session
-- [ ] Secrets are not committed to Git
-- [ ] CSRF-protected actions reject invalid requests
+- [ ] 徴収項目を作成できる
+- [ ] 支払い状況を更新できる
+- [ ] 入金額が合計に反映される
+- [ ] 期限超過分と期限前の件数が正しく表示される
+
+## 経費申請
+
+- [ ] 確認待ちの経費申請が一覧に表示される
+- [ ] 経費申請を承認できる
+- [ ] 経費申請を却下できる
+- [ ] 承認した経費が会計の集計に反映される
+
+## 会計
+
+- [ ] 徴収予定額が正しい
+- [ ] 徴収済みの金額が正しい
+- [ ] 未徴収の金額が正しい
+- [ ] 承認した経費が集計に含まれる
+- [ ] 現在の残高が正しい
+
+## 本番への反映
+
+- [ ] 反映前にデータベースのバックアップを確認する
+- [ ] 変更したファイルを確認する
+- [ ] 変更箇所と関連する操作を確認する
+- [ ] 必要な環境変数が設定されていることを確認する
+- [ ] 反映後にLINEと管理画面の主要な操作を確認する
+
+## セキュリティ
+
+- [ ] LINEの署名がない通知や、署名が正しくない通知を拒否する
+- [ ] 期限切れや無効な管理画面用トークンを拒否する
+- [ ] 幹部権限のない会員は幹部としてログインできない
+- [ ] 秘密情報がGitに記録されていない
+- [ ] CSRF対策を適用した操作で無効なリクエストを拒否する
