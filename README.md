@@ -44,7 +44,7 @@
 
 ## システムの仕組み
 
-会員がLINEで操作すると、LINEからPython／Flaskで作ったサーバーに通知が届きます。サーバーはSQLiteに保存された会員情報や支払い状況を読み書きし、LINEへの返信やWeb管理画面の表示に使います。本番環境はPythonAnywhereで運用しています。
+会員がLINEでメッセージを送ると、LINEからPython／Flaskで作ったサーバーにWebhookで通知が届きます。サーバーはSQLiteに保存された会員情報や支払い状況を読み書きし、LINEへの返信やWeb管理画面の表示に使います。本番環境はPythonAnywhereで運用しています。
 
 管理画面へのログインには、有効期限付きのリンクとLINEによる本人確認を使っています。管理操作の際もサーバー側で幹部の権限を確認し、データベースは毎日自動でバックアップしています。
 
@@ -56,5 +56,5 @@
 | --- | --- |
 | [システム構成](docs/ARCHITECTURE.md) | LINE、Flask、SQLite、Web管理画面のつながり |
 | [動作確認項目](docs/TEST_CHECKLIST.md) | 主要機能を手動で確認するときのチェック項目 |
-| [LINEからの通知の検証](examples/webhook.py)・[管理者認証](examples/auth.py) | 通知の送信元を確認する処理と、管理画面に入る際の認証の実装例 |
+| [LINEからの通知の検証](examples/webhook.py)・[管理者認証](examples/auth.py) | 通知の送信元を確認する処理と、管理画面の認証の設計を示す抜粋。認証サンプルは本番の権限確認処理などを省略しているため、単体では動作しません。 |
 | [データベースの構成](examples/database.py)・[バックアップ](examples/backup.py) | データの持ち方と、SQLiteのバックアップの実装例 |
