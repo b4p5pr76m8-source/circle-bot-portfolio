@@ -2,6 +2,7 @@ import sqlite3
 
 
 def create_schema(db_path="circle.db"):
+    # 会員、徴収項目、会員ごとの支払いを記録するテーブルを作ります。
     conn = sqlite3.connect(db_path)
     try:
         conn.execute("PRAGMA foreign_keys = ON;")
