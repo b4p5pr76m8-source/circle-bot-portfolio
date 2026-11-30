@@ -1,62 +1,32 @@
-# Architecture
+# システム構成
 
-## Overview
+## 会員と幹部が使う画面
 
-The production system is split into two user experiences.
+- **会員向けのLINE公式アカウント**　会員登録、会費の支払い確認、経費申請、活動予定の確認に使います。
+- **幹部向けのWeb管理画面**　会員情報や会費の入金状況を確認し、経費申請の承認や収支の管理を行います。
 
-1. **LINE interface for members**
-   - low-friction entry point
-   - registration, payment checks, expense applications, event information
-2. **Web management UI for officers**
-   - member management
-   - accounting and collections
-   - approvals and operational work
+## LINEで操作したときの流れ
 
-## Request flow
+1. 会員がLINE公式アカウントのメニューを操作します。
+2. LINE Messaging APIから、Flaskで作ったサーバーに通知が届きます。この通知の仕組みをWebhookと呼びます。
+3. サーバーは操作に応じて、SQLiteに保存した情報を読み書きし、必要な情報をLINEに返信します。
 
-```text
-Member
-  ↓
-LINE Official Account
-  ↓
-LINE Messaging API
-  ↓
-Webhook
-  ↓
-Flask application
-  ↓
-SQLite
-  ↓
-Reply / Admin UI
-```
+幹部がWeb管理画面を開いたときも、Flaskが同じデータベースを使って情報を表示します。
 
-## Why this architecture
+## LINEを使った理由
 
-The circle already used LINE for everyday communication. Rather than introduce another app and create adoption friction, the system uses LINE as the member-facing interface and a dedicated web UI only where richer administrative operations are necessary.
+サークルでは普段の連絡にLINEを使っていました。会員がいつものアプリから手続きできるようにし、一覧の確認や承認といった幹部の作業には専用のWeb画面を用意しました。
 
-## Data model concept
+## 保存している主な情報
 
-Core entities in production include:
+会員情報、会費などの徴収項目、会員ごとの支払い、経費申請、会計区分を記録します。
 
-- members
-- collections
-- payments
-- expenses
-- accounting units
+たとえば、会員と徴収項目を支払い記録で結び付けると、「誰がどの会費を払ったか」「期限を過ぎても支払われていない項目はどれか」を確認できます。経費に会計区分をひも付けることで、区分ごとの残高も把握できます。
 
-Relations allow the system to answer questions such as:
+## 管理画面へのログイン
 
-- Which member has paid which collection?
-- Which expense belongs to which accounting unit?
-- Which payments are overdue?
-- What is the current balance of each accounting unit?
+幹部がLINEから管理画面を開くときは、有効期限付きの署名付きリンクとLINEによる本人確認を使います。サーバー側で幹部の権限を確認し、ログイン状態を管理します。
 
-## Authentication concept
+## 公開している内容
 
-The management UI is restricted to users whose member record has an admin role.
-
-A signed, time-limited token is generated from LINE for eligible admins. The web application validates the token and then creates an authenticated session.
-
-## Portfolio note
-
-This repository intentionally contains simplified representative code instead of the full production source. Sensitive operational details, production URLs, user data and secrets are excluded.
+このリポジトリでは仕組みを説明するためのサンプルコードを公開しています。本番のソースコード、URL、会員データ、秘密情報は非公開です。
