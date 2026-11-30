@@ -1,13 +1,21 @@
-# Circle Bot Portfolio
+# 体操サークル運営システム | Circle Bot
 
-大学の体操サークルの運営負担を減らすために開発した、**LINE公式アカウント連携型のサークル運営管理システム**のポートフォリオ版です。
+**会費を誰が払ったか、次のイベントにいくら使えるか。** その確認をしやすくするために、体操サークルの幹部として、LINEとWebを使った運営システムを作りました。2026年11月時点で57人が利用しています。
 
-> 本番環境で使用しているリポジトリは非公開です。  
-> このリポジトリでは、個人情報・本番URL・秘密情報・運用上センシティブな実装を除き、設計思想と代表的な実装例を公開しています。
+## 作ったきっかけ
 
-## Screenshots
+幹部になったときに前年度の幹部へ話を聞くと、会費の支払い状況や、イベントに使えるお金の残額がすぐに分からないという課題がありました。経費の立替があるたびに、会計担当が領収書を受け取って記録する手間もありました。
 
-実際の運用画面です。一般会員はLINEから操作し、幹部はWeb管理画面から会計・会員・活動などを管理します。
+会員が普段から使っているLINEを入口にして、幹部はWebの管理画面で会費の入金状況や収支をまとめて確認できるようにしました。導入後、幹部からは「会計の管理がしやすくなった」「今サークルで使えるお金が分かるようになった」という声がありました。
+
+## 使い方と画面
+
+たとえば、練習やイベントのために立替払いをした会員は、**LINEから経費の内容を入力し、領収書を送ります**。幹部はWebの管理画面で申請と領収書を確認し、承認するかどうかを判断します。申請者が入力するので、会計担当が領収書の内容を書き写す手間が減りました。
+
+| 使う人 | できること |
+| --- | --- |
+| 会員 | LINEから会員登録、会費の支払い状況の確認、経費申請、活動予定の確認、匿名での意見送信 |
+| 幹部 | Webで会員検索、入金確認、経費申請の承認・却下、収支と年度別帳簿の確認、活動予定やお知らせの管理 |
 
 <table>
   <tr>
@@ -15,169 +23,38 @@
     <td align="center"><strong>管理画面ホーム</strong></td>
   </tr>
   <tr>
-    <td><img src="IMG_8479.PNG" width="300" alt="LINE menu"></td>
-    <td><img src="IMG_8481.PNG" width="300" alt="Admin dashboard"></td>
+    <td><img src="IMG_8479.PNG" width="300" alt="一般会員向けのLINEメニュー"></td>
+    <td><img src="IMG_8481.PNG" width="300" alt="幹部向けの管理画面ホーム"></td>
   </tr>
   <tr>
     <td align="center"><strong>会計管理</strong></td>
     <td align="center"><strong>会員管理</strong></td>
   </tr>
   <tr>
-    <td><img src="IMG_8482.PNG" width="300" alt="Accounting management"></td>
-    <td><img src="IMG_8484.PNG" width="300" alt="Member management"></td>
+    <td><img src="IMG_8482.PNG" width="300" alt="収支を確認する会計管理画面"></td>
+    <td><img src="IMG_8484.PNG" width="300" alt="会員情報を確認する会員管理画面"></td>
   </tr>
 </table>
 
-## What I built
+## 自分が担当したこと
 
-一般会員は普段使っているLINEから操作し、幹部はWeb管理画面から会員・会計・経費・徴収・活動予定などを管理できます。
+- **ヒアリングと設計**　前年度の幹部から困っていた作業を聞き、何を先に作るか、会員と幹部がどの画面で何をするかを決めました。
+- **実装と動作確認**　ChatGPTやCodexを使って実装案を検討し、コードの作成や不具合の調査を進めました。公開前には主要機能を実際に操作し、戻るボタンが想定した画面に戻らない箇所などを修正しました。
+- **導入と改善**　サークルに導入して運用しています。機能が増えて画面が分かりづらくなった経験から、現在は幹部の使いづらさを聞き、運営の負担が減るかを基準に改善内容を決めています。
 
-### 一般会員向け
-- 会員登録
-- マイページ
-- 支払い状況の確認
-- 経費申請・領収書送信
-- 活動予定の確認
-- 匿名目安箱
-- サークル情報の確認
+## システムの仕組み
 
-### 幹部向け
-- 会員管理・検索
-- 経費申請の承認 / 却下
-- 徴収・支払い状況管理
-- 会計ごとの収支管理
-- 活動・イベント管理
-- LINEお知らせ作成
-- 匿名目安箱の確認
-- 年度更新
+会員がLINEで操作すると、LINEからPython／Flaskで作ったサーバーに通知が届きます。サーバーはSQLiteに保存された会員情報や支払い状況を読み書きし、LINEへの返信やWeb管理画面の表示に使います。本番環境はPythonAnywhereで運用しています。
 
-## Why I built it
+管理画面へのログインには、有効期限付きのリンクとLINEによる本人確認を使っています。管理操作の際もサーバー側で幹部の権限を確認し、データベースは毎日自動でバックアップしています。
 
-幹部になった際、前年度の幹部へヒアリングしたところ、特に
+## 設計資料とサンプルコード
 
-- 経費・領収書管理
-- 徴収・支払い確認
-- 会計情報の整理
-- 活動予定の共有
+このリポジトリには、公開用に整理した設計資料とサンプルコードを掲載しています。本番のコードと会員情報は非公開です。
 
-に負担が集中していました。
-
-そこで、**利用者に新しい行動を求めないこと**を重視し、サークル全員が普段使っているLINEを入口にしました。
-
-## Architecture
-
-```text
-LINE Official Account
-        ↓
-LINE Messaging API / Webhook
-        ↓
-   Python / Flask
-        ↓
-      SQLite
-        ↓
-LINE reply / Admin Web UI
-```
-
-詳細は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にまとめています。
-
-## Tech Stack
-
-| Category | Technology |
+| 資料 | 内容 |
 | --- | --- |
-| Backend | Python / Flask |
-| Database | SQLite |
-| Frontend | HTML / CSS |
-| API | LINE Messaging API |
-| Hosting | PythonAnywhere |
-| Security | Flask-WTF / CSRFProtect / signed token / session |
-| Development | Git / GitHub / GitHub Actions |
-| AI-assisted development | ChatGPT / Codex |
-
-## Representative implementation
-
-本番コードそのものではなく、実際に採用している設計を簡略化したサンプルを公開しています。これらは設計説明用の抜粋であり、このPublicリポジトリ単体で本番システムを再現・デプロイすることを目的としていません。
-
-- [Webhook signature verification](examples/webhook.py)
-- [Admin authentication](examples/auth.py)
-- [Relational data model](examples/database.py)
-- [SQLite backup](examples/backup.py)
-
-## Security / Operations
-
-本番では以下を意識して実装しています。
-
-- LINE Webhook署名検証
-- admin権限確認
-- 署名付きログイントークン
-- Flask sessionによる認証状態管理
-- CSRF対策
-- HttpOnly / SameSite / Secure Cookie
-- Secretの環境変数管理
-- DBバックアップと整合性確認
-
-「安全だと言い切る」のではなく、実運用上のリスクを前提に継続的に改善しています。
-
-## Product decisions
-
-### LINEを入口にした理由
-既存の運営連絡がLINE中心だったため、新しいアプリを覚えてもらうより、既存行動の中に機能を組み込む方が利用されやすいと考えました。
-
-### 会計担当への集中を減らした
-以前は会計担当が領収書を受け取り、内容を整理して記録していました。
-
-現在は申請者本人がLINEから必要事項を入力し、幹部は管理画面で確認・承認します。  
-**入力作業を申請者側へ分散し、幹部を「入力する人」から「判断する人」に変える**ことを狙いました。
-
-### 機能追加を一度止めた
-開発途中で機能を追加しすぎ、UIが複雑になった時期がありました。
-
-そこで、
-- 誰が使うのか
-- 何のために使うのか
-- 本当に必要か
-
-を再整理し、実際の利用者からのフィードバックを優先する方針に切り替えました。
-
-## AI usage
-
-ChatGPTやCodexは、
-
-- 実装方法の検討
-- コード生成・修正
-- UI改善案
-- エラー調査
-- 設計レビュー
-
-に活用しています。
-
-一方で、課題選定・ヒアリング・機能の優先順位・UI/運用フロー・実運用・改善判断は自分で行っています。
-
-AIを「代わりに考えるもの」ではなく、**開発速度を上げるための支援ツール**として使っています。
-
-## Testing
-
-現在は主要機能について手動回帰テストを行っています。  
-確認項目は [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md) にまとめています。
-
-## Repository structure
-
-```text
-circle-bot-portfolio/
-├── README.md
-├── .env.example
-├── requirements.txt
-├── examples/
-│   ├── webhook.py
-│   ├── auth.py
-│   ├── database.py
-│   └── backup.py
-└── docs/
-    ├── ARCHITECTURE.md
-    └── TEST_CHECKLIST.md
-```
-
-## Current status
-
-**In use / continuously improving**
-
-本番システムは実際のサークル運営で使用しながら改善しています。
+| [システム構成](docs/ARCHITECTURE.md) | LINE、Flask、SQLite、Web管理画面のつながり |
+| [動作確認項目](docs/TEST_CHECKLIST.md) | 主要機能を手動で確認するときのチェック項目 |
+| [LINEからの通知の検証](examples/webhook.py)・[管理者認証](examples/auth.py) | 通知の送信元を確認する処理と、管理画面に入る際の認証の実装例 |
+| [データベースの構成](examples/database.py)・[バックアップ](examples/backup.py) | データの持ち方と、SQLiteのバックアップの実装例 |
