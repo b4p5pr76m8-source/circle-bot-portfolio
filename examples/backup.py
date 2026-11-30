@@ -30,8 +30,9 @@ def create_backup():
         check.close()
 
     if result != "ok":
-        raise RuntimeError("Backup integrity check failed")
+        raise RuntimeError("バックアップの整合性チェックに失敗しました")
 
+    # 更新日時が新しいものから30件を残します。
     backups = sorted(
         BACKUP_DIR.glob("circle_*.db"),
         key=lambda p: p.stat().st_mtime,
