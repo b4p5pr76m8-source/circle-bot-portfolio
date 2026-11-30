@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 secret_key = os.getenv("FLASK_SECRET_KEY")
 if not secret_key:
-    raise RuntimeError("FLASK_SECRET_KEY is required")
+    raise RuntimeError("環境変数 FLASK_SECRET_KEY を設定してください")
 
 app.secret_key = secret_key
 app.config["SESSION_COOKIE_HTTPONLY"] = True
@@ -22,7 +22,7 @@ def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
         if not session.get("admin"):
-            return "Login required", 401
+            return "ログインが必要です", 401
         return view(*args, **kwargs)
 
     return wrapped
@@ -32,7 +32,7 @@ def login_required(view):
 def auth():
     token = request.args.get("token")
     if not token:
-        return "Missing token", 400
+        return "ログイン用のトークンがありません", 400
 
     try:
         user_id = serializer.loads(
@@ -41,19 +41,19 @@ def auth():
             max_age=300,
         )
     except SignatureExpired:
-        return "Expired token", 401
+        return "ログインリンクの有効期限が切れています", 401
     except BadSignature:
-        return "Invalid token", 401
+        return "ログインリンクが無効です", 401
 
-    # In production, the member record is checked in SQLite here.
+    # 本番ではここでSQLiteの会員情報を参照し、幹部権限を確認します。
     is_admin = lookup_admin_role(user_id)
     if not is_admin:
-        return "Forbidden", 403
+        return "管理画面を利用する権限がありません", 403
 
     session["admin"] = True
     return redirect(url_for("home"))
 
 
 def lookup_admin_role(user_id):
-    """Portfolio placeholder for the production DB role check."""
+    """本番の権限確認処理を省略した箇所です。"""
     raise NotImplementedError
