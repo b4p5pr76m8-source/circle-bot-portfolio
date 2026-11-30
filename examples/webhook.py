@@ -8,14 +8,14 @@ app = Flask(__name__)
 
 channel_secret = os.getenv("LINE_CHANNEL_SECRET")
 if not channel_secret:
-    raise RuntimeError("LINE_CHANNEL_SECRET is required")
+    raise RuntimeError("環境変数 LINE_CHANNEL_SECRET を設定してください")
 
 handler = WebhookHandler(channel_secret)
 
 
 @app.route("/callback", methods=["POST"])
 def callback():
-    """Verify that the request was sent by LINE before processing it."""
+    """LINEから届いた通知かを確認してから処理します。"""
     signature = request.headers.get("X-Line-Signature")
     if signature is None:
         abort(400)
